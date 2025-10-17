@@ -1,33 +1,52 @@
-const coolGreeting = () => {
+const coolGreeting = (person) => {
+  return person.isCool?`What is UP ${person.name.toUpperCase()}? How you been doin'?`:`Greetings ${person.name}, how have you been lately?`
 };
 
-const haveBirthday = () => {
+const haveBirthday = (person) => {
+person.age++
+return person
 };
 
-const becomeSecretAgent = () => {
+const becomeSecretAgent = (person, name) => {
+  person.spyHandle=`${name}`
+  delete person.name
+  
+
 };
 
-const carMaker = () => {
+const carMaker = (name,maker,year) => {
+
+  return {name,maker,year,needsOilChange:false}
 };
 
-const weAreNotFriends = () => {
+const weAreNotFriends = (person) => {
+return person.friends.splice(person.friends.length-1,1)[0]
 };
 
-const listHobbies = () => {
+const listHobbies = (person) => {
+  person.hobbies.forEach(element => {
+    console.log(`${person.name} likes ${element}.`)
+  });
+
 };
 
-const getNextOpponent = () => {
+const getNextOpponent = (team) => {
+  return team.matches[0]?team.matches[0]["teamName"]:null
+
 };
 
-const listAllKeys = () => {
+const listAllKeys = (obj) => {
+  return Object.keys(obj)
 };
 
-const listAllValues = () => {
+const listAllValues = (obj) => {
+  return Object.values(obj)
 };
 
-const convertToMatrix = () => {
+const convertToMatrix = (obj) => {
+  return obj[0]?[[...Object.keys(obj[0])],...obj.map((val) => [...Object.values(val)])]:[]
 };
-
+convertToMatrix([])
 module.exports = {
   coolGreeting,
   haveBirthday,
